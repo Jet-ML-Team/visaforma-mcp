@@ -1,5 +1,7 @@
 # Security
 
+**English** · [Русский](SECURITY.ru.md) · [العربية](SECURITY.ar.md)
+
 ## Reporting a vulnerability
 
 Please report privately and do not open a public issue:

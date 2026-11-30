@@ -1,5 +1,7 @@
 # Visaforma MCP server
 
+**English** · [Русский](README.ru.md) · [العربية](README.ar.md)
+
 Remote [Model Context Protocol](https://modelcontextprotocol.io) server for
 [Visaforma](https://visaforma.com): Schengen visa applications. Your AI assistant fills in the application from a photo of the passport and books
 the visa centre appointment. You get the slot first and pay after.
@@ -144,15 +146,3 @@ applications stay.
 - Questions: [support@visaforma.com](mailto:support@visaforma.com)
 - Vulnerabilities: see [SECURITY.md](SECURITY.md)
 
----
-
-## По-русски
-
-Visaforma — оформление шенгенских виз: анкета по фото паспорта, запись в визовый центр, оплата после
-записи. Это MCP-сервер для подключения ИИ-помощника (Claude, ChatGPT, Cursor и др.) к вашему кабинету.
-
-- **Адрес:** `https://app.visaforma.com/api/mcp`.
-- **Вход:** при первом подключении помощник откроет страницу Visaforma, там вы входите и выбираете, что ему
-  разрешено.
-- **Подтверждения:** перед «Данные верны», оплатой, поиском записи и удалением помощник обязан спросить ваше «да». Сервер разговор не видит, поэтому эти права давайте только помощнику, которому доверяете.
-- **Отключить:** кабинет → профиль → «Подключённые приложения».
