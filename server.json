@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.visaforma/mcp",
+  "title": "Visaforma",
+  "description": "Schengen visa applications: passport-photo form filling, visa centre appointment booking.",
+  "websiteUrl": "https://visaforma.com",
+  "repository": {
+    "url": "https://github.com/Jet-ML-Team/visaforma-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.visaforma.com/api/mcp"
+    }
+  ]
+}
