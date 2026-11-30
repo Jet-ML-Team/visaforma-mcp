@@ -1,6 +1,6 @@
 # Visaforma MCP server
 
-**English** · [Русский](README.ru.md) · [العربية](README.ar.md)
+**English** · [Русский](README.ru.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 Remote [Model Context Protocol](https://modelcontextprotocol.io) server for
 [Visaforma](https://visaforma.com): Schengen visa applications. Your AI assistant fills in the application from a photo of the passport and books

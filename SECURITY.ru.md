@@ -1,6 +1,6 @@
 # Безопасность
 
-[English](SECURITY.md) · **Русский** · [العربية](SECURITY.ar.md)
+[English](SECURITY.md) · **Русский** · [العربية](SECURITY.ar.md) · [Français](SECURITY.fr.md) · [Español](SECURITY.es.md)
 
 ## Как сообщить об уязвимости
 

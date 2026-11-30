@@ -1,6 +1,6 @@
 # MCP-сервер Visaforma
 
-[English](README.md) · **Русский** · [العربية](README.ar.md)
+[English](README.md) · **Русский** · [العربية](README.ar.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 Удалённый сервер [Model Context Protocol](https://modelcontextprotocol.io) для
 [Visaforma](https://visaforma.com) — оформления шенгенских виз. ИИ-помощник заполняет анкету по фото паспорта и

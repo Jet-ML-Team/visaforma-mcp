@@ -1,6 +1,6 @@
 # Security
 
-**English** · [Русский](SECURITY.ru.md) · [العربية](SECURITY.ar.md)
+**English** · [Русский](SECURITY.ru.md) · [العربية](SECURITY.ar.md) · [Français](SECURITY.fr.md) · [Español](SECURITY.es.md)
 
 ## Reporting a vulnerability
 

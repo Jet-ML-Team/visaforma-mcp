@@ -2,7 +2,7 @@
 
 # الأمان
 
-[English](SECURITY.md) · [Русский](SECURITY.ru.md) · **العربية**
+[English](SECURITY.md) · [Русский](SECURITY.ru.md) · **العربية** · [Français](SECURITY.fr.md) · [Español](SECURITY.es.md)
 
 ## الإبلاغ عن ثغرة
 

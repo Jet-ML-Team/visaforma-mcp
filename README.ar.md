@@ -2,7 +2,7 @@
 
 # خادم MCP من Visaforma
 
-[English](README.md) · [Русский](README.ru.md) · **العربية**
+[English](README.md) · [Русский](README.ru.md) · **العربية** · [Français](README.fr.md) · [Español](README.es.md)
 
 خادم [Model Context Protocol](https://modelcontextprotocol.io) بعيد لخدمة [Visaforma](https://visaforma.com)
 لطلبات تأشيرة شنغن. يملأ مساعد الذكاء الاصطناعي الخاص بك نموذج الطلب من صورة جواز السفر ويحجز موعدك في مركز
