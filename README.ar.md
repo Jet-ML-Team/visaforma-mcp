@@ -141,7 +141,8 @@ claude mcp add --transport http visaforma https://app.visaforma.com/api/mcp
 | `visaforma_remove_applicant` | write | إزالة مسافر (يسأل المستخدم أولاً) |
 | `visaforma_update_applicant` | write | حفظ بيانات الجواز والموعد والحجوزات والتأمين وإجابات الاستبيان |
 | `visaforma_next_step` | write | إنهاء خطوة والانتقال إلى التالية، أو الحصول على قائمة بما يجب تصحيحه |
-| `visaforma_hotel_stay` | write | إضافة الإقامات الفندقية أو تعديلها أو حذفها |
+| `visaforma_hotel_stay` | write | إضافة الإقامات الفندقية أو تعديلها |
+| `visaforma_delete_hotel_stay` | write | حذف إقامة فندقية (يسأل المستخدم أولاً) |
 | `visaforma_upload_document` | write | رفع مستند ممسوح (base64 أو رابط https عام)؛ يُستخرج محتواه تلقائياً |
 | `visaforma_delete_document` | write | حذف مستند مرفوع (يسأل المستخدم أولاً) |
 | `visaforma_confirm` | confirm | تأكيد البيانات المستخرجة أو المُدخلة، أو المراجعة النهائية، بعد أن يتحقق منها المستخدم |
@@ -149,14 +150,26 @@ claude mcp add --transport http visaforma https://app.visaforma.com/api/mcp
 | `visaforma_pay` | pay | الحصول على رابط صفحة الدفع للسعر الحالي |
 | `visaforma_search` | pay | بدء البحث عن موعد أو إعادته أو إلغاؤه أو ضبطه |
 
-تتطلب عمليات التأكيد والدفع والبحث والحذف `user_confirmed=true`. يُلزم الخادم المساعدَ بتعيينها فقط بعد أن يقول
-المستخدم «نعم» للقيم المحددة في المحادثة. لا يرى الخادم المحادثة، لذلك امنح `mcp:confirm` و`mcp:pay` فقط
-لمساعد تثق به.
+تتطلب عمليات التأكيد والدفع والبحث والحذف موافقة المستخدم («نعم»). إذا كان عميلك يعرض النماذج، يسأل الخادم المستخدم
+بنفسه عبر نموذج بالقيم المحددة؛ وإلا يسأل المساعد في المحادثة ثم يكرر الاستدعاء مع `user_confirmed=true`. يعرف المساعد
+أيّهما ينطبق من `get_context.confirmation` (`form` أو `chat`). في حالة المحادثة لا يرى الخادم المحادثة، لذلك امنح
+`mcp:confirm` و`mcp:pay` فقط لمساعد تثق به.
+
+## ميزات البروتوكول
+
+يعمل الخادم وفق MCP 2026-07-28. تحصل العملاء التي تدعم هذه الميزات على المزيد:
+
+- **نماذج التأكيد** (elicitation): تأتي «نعم» من نموذج يرسله الخادم، لا من النموذج اللغوي.
+- **رابط الدفع** (elicitation بوضع URL): عندما يتم الدفع عبر الحساب، بعد «نعم» يعرض العميل فتح صفحة الطلب في الحساب، حيث تدفع بعد تسجيل الدخول.
+- **المهام** (`io.modelcontextprotocol/tasks`): يُتعرَّف على المستند المرفوع كمهمة يتابعها العميل، دون استطلاع
+  `get_status`.
+- **الاشتراكات** (`subscriptions/listen`): كل طلب مورد `visa://applications/<id>`؛ يعلم العميل المشترك عندما يتغير
+  (إيجاد موعد، دفع، حالة جديدة). طلباتك فقط.
 
 ## السيناريو المعتاد
 
 1. `get_catalog` ← `create_application` ← `update_application` (التواريخ، التعريفة، الفندق).
-2. `add_applicant`، ثم لكل مسافر اتبع `get_applicant.step`:
+2. `add_applicant`، ثم لكل مسافر اتبع `get_applicant.step` (يسمّي `next_action` الاستدعاء التالي):
    - **المستندات:** `upload_document`، ثم متابعة `get_status`، يتحقق المستخدم من الحقول، ثم `confirm`؛
    - **الموعد، الحجوزات، التأمين، الاستبيان:** `update_applicant`، ثم `next_step`.
 3. **المراجعة:** `confirm` مع `target=review_done`.

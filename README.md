@@ -125,7 +125,8 @@ open yourself.
 | `visaforma_remove_applicant` | write | Remove a traveller (asks the user first) |
 | `visaforma_update_applicant` | write | Save passport, appointment, bookings, insurance, questionnaire answers |
 | `visaforma_next_step` | write | Finish a step and move on, or get the list of what to fix |
-| `visaforma_hotel_stay` | write | Add, change or remove hotel stays |
+| `visaforma_hotel_stay` | write | Add or change hotel stays |
+| `visaforma_delete_hotel_stay` | write | Delete a hotel stay (asks the user first) |
 | `visaforma_upload_document` | write | Upload a scan (base64 or a public https URL); it is recognized automatically |
 | `visaforma_delete_document` | write | Delete an uploaded document (asks the user first) |
 | `visaforma_confirm` | confirm | Approve recognized or entered data, or the final review, after the user checked it |
@@ -133,14 +134,27 @@ open yourself.
 | `visaforma_pay` | pay | Get the payment page link for the current quote |
 | `visaforma_search` | pay | Start, retry, cancel or adjust the appointment search |
 
-Confirmations, payments, the search and deletions take `user_confirmed=true`. The server instructs the assistant to set it
-only after the user said «yes» to the exact values in the conversation. The server cannot see the conversation, so
-grant `mcp:confirm` and `mcp:pay` only to an assistant you trust.
+Confirmations, payments, the search and deletions need the user's «yes». If your client can show forms, the server
+asks the user itself with a form of the exact values; otherwise the assistant asks in the chat and repeats the call with
+`user_confirmed=true`. `get_context.confirmation` (`form` or `chat`) tells the assistant which. In the chat case the
+server cannot see the conversation, so grant `mcp:confirm` and `mcp:pay` only to an assistant you trust.
+
+## Protocol features
+
+The server speaks MCP 2026-07-28. Clients that support these get more:
+
+- **Confirmation forms** (elicitation): the «yes» comes from a form the server sends, not from the model.
+- **Payment link** (URL-mode elicitation): when the payment goes through the cabinet, after the «yes» the client offers to open the application's page in the
+  cabinet, where you pay after signing in.
+- **Tasks** (`io.modelcontextprotocol/tasks`): an uploaded scan is recognized as a task the client follows, with no
+  polling of `get_status`.
+- **Subscriptions** (`subscriptions/listen`): each application is a resource `visa://applications/<id>`; a client that
+  listens hears when it moves (a slot found, a payment, a new status). Only your own applications.
 
 ## Typical flow
 
 1. `get_catalog` → `create_application` → `update_application` (dates, tariff, hotel).
-2. `add_applicant`, then for each traveller follow `get_applicant.step`:
+2. `add_applicant`, then for each traveller follow `get_applicant.step` (`next_action` names the next call):
    - **documents:** `upload_document`, poll `get_status`, the user checks the fields, `confirm`;
    - **appointment, bookings, insurance, questionnaire:** `update_applicant`, then `next_step`.
 3. **Review:** `confirm` with `target=review_done`.

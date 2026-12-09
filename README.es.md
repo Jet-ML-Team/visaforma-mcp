@@ -126,7 +126,8 @@ tú mismo.
 | `visaforma_remove_applicant` | write | Quitar un viajero (pregunta antes al usuario) |
 | `visaforma_update_applicant` | write | Guardar pasaporte, cita, reservas, seguro, respuestas del cuestionario |
 | `visaforma_next_step` | write | Terminar un paso y pasar al siguiente, u obtener la lista de lo que hay que corregir |
-| `visaforma_hotel_stay` | write | Añadir, cambiar o eliminar estancias de hotel |
+| `visaforma_hotel_stay` | write | Añadir o cambiar estancias de hotel |
+| `visaforma_delete_hotel_stay` | write | Eliminar una estancia de hotel (pregunta antes al usuario) |
 | `visaforma_upload_document` | write | Subir un documento (base64 o una URL https pública); se reconoce automáticamente |
 | `visaforma_delete_document` | write | Eliminar un documento subido (pregunta antes al usuario) |
 | `visaforma_confirm` | confirm | Confirmar los datos reconocidos o introducidos, o la revisión final, después de que el usuario los compruebe |
@@ -134,14 +135,28 @@ tú mismo.
 | `visaforma_pay` | pay | Obtener el enlace a la página de pago del precio actual |
 | `visaforma_search` | pay | Iniciar, reintentar, cancelar o ajustar la búsqueda de cita |
 
-Las confirmaciones, los pagos, la búsqueda y las eliminaciones llevan `user_confirmed=true`. El servidor indica al
-asistente que lo ponga solo después de que el usuario diga «sí» a los valores exactos en la conversación. El servidor
-no ve la conversación, así que concede `mcp:confirm` y `mcp:pay` solo a un asistente de confianza.
+Las confirmaciones, los pagos, la búsqueda y las eliminaciones necesitan el «sí» del usuario. Si tu cliente puede
+mostrar formularios, el servidor pregunta él mismo con un formulario de los valores exactos; si no, el asistente pregunta
+en la conversación y repite la llamada con `user_confirmed=true`. `get_context.confirmation` (`form` o `chat`) le dice
+al asistente cuál aplica. En el caso de la conversación el servidor no la ve, así que concede `mcp:confirm` y `mcp:pay`
+solo a un asistente de confianza.
+
+## Funciones del protocolo
+
+El servidor habla MCP 2026-07-28. Los clientes que las admiten obtienen más:
+
+- **Formularios de confirmación** (elicitation): el «sí» llega de un formulario del servidor, no del modelo.
+- **Enlace de pago** (elicitation en modo URL): cuando el pago pasa por el área personal, tras el «sí» el cliente ofrece abrir la página de la solicitud en el
+  área personal, donde pagas después de iniciar sesión.
+- **Tareas** (`io.modelcontextprotocol/tasks`): un escaneo subido se reconoce como una tarea que sigue el cliente, sin
+  consultar `get_status`.
+- **Suscripciones** (`subscriptions/listen`): cada solicitud es un recurso `visa://applications/<id>`; un cliente
+  suscrito se entera cuando avanza (cita encontrada, pago, nuevo estado). Solo tus solicitudes.
 
 ## Flujo típico
 
 1. `get_catalog` → `create_application` → `update_application` (fechas, tarifa, hotel).
-2. `add_applicant`, y para cada viajero sigue `get_applicant.step`:
+2. `add_applicant`, y para cada viajero sigue `get_applicant.step` (`next_action` indica la siguiente llamada):
    - **documentos:** `upload_document`, seguimiento con `get_status`, el usuario revisa los campos, `confirm`;
    - **cita, reservas, seguro, cuestionario:** `update_applicant`, después `next_step`.
 3. **Revisión:** `confirm` con `target=review_done`.
